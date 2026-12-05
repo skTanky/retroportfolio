@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>CodDev</title>
+
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="css/style.css">
+	</head>
+	<body>
+		<!--arcade landing page-->
+		<main class="room" id="room">
+			<div class="wall" aria-hidden="true"></div>
+			<div class="neon" aria-hidden="true">ARCADE</div>
+			<div class="cone" aria-hidden="true"></div>
+
+			<svg class="side left" viewBox="0 0 200 520" aria-hidden="true">
+				<path d="M10 520V130L40 20H160L190 130V520Z" />
+				<rect x="40" y="60" width="120" height="90" rx="6" />
+				<rect x="40" y="180" width="120" height="20" />
+			</svg>
+
+			<svg class="side right" viewBox="0 0 200 520" aria-hidden="true">
+				<path d="M10 520V130L40 20H160L190 130V520Z" />
+				<rect x="40" y="60" width="120" height="90" rx="6" />
+				<rect x="40" y="180" width="120" height="20" />
+			</svg>
+
+			<div class="floor" aria-hidden="true"></div>
+			<div class="title-tag">CODDEV — PORTFOLIO</div>
+
+			<div class="stage" id="stage">
+				<svg viewBox="0 0 400 700" role="img" aria-label="Retro arcade cabinet">
+					<defs>
+						<linearGradient id="side" x1="0" x2="1">
+							<stop offset="0" stop-color="#2a2a31" />
+							<stop offset="1" stop-color="#18181d" />
+						</linearGradient>
+						<radialGradient id="scr" cx="50%" cy="50%" r="70%">
+							<stop offset="0" stop-color="#5a0a12" />
+							<stop offset="1" stop-color="#430107" />
+						</radialGradient>
+						<filter id="blur">
+							<feGaussianBlur stdDeviation="14" />
+						</filter>
+					</defs>
+
+					<ellipse cx="200" cy="690" rx="190" ry="14" fill="#000" opacity=".6" />
+
+					<!-- body -->
+					<path d="M40 690 V120 L80 20 H320 L360 120 V690 Z" fill="url(#side)" stroke="#34343c" stroke-width="3" />
+					<path d="M70 690 V130 L100 40 H300 L330 130 V690" fill="none" stroke="#202026" stroke-width="2" />
+					<path d="M40 120 L80 20 H92 L52 120Z M360 120 L320 20 H308 L348 120Z" fill="#34343c" />
+					<path d="M40 690V120" stroke="#4a4a54" stroke-width="3" />
+					<path d="M360 690V120" stroke="#0b0b0d" stroke-width="3" />
+
+					<g fill="#0b0b0d">
+						<rect x="86" y="446" width="228" height="4" />
+						<rect x="86" y="456" width="228" height="4" />
+						<rect x="86" y="466" width="228" height="4" />
+						<rect x="86" y="476" width="228" height="4" />
+					</g>
+
+					<rect x="40" y="640" width="320" height="50" fill="#121216" stroke="#34343c" stroke-width="3" />
+
+					<!-- marquee -->
+					<rect x="92" y="48" width="216" height="46" fill="#0f0f12" stroke="#34343c" stroke-width="3" />
+					<text x="200" y="79" text-anchor="middle" font-family="Press Start 2P, monospace" font-size="15" fill="#d9d9e0" letter-spacing="2">PLAYER 1</text>
+
+					<!-- screen glow + screen -->
+					<g class="screen-hit" id="screenBtn" tabindex="0" role="button" aria-label="Insert coin: open the portfolio">
+						<rect class="glow" x="64" y="104" width="272" height="232" rx="18" fill="#9a1020" filter="url(#blur)" />
+						<rect class="bezel" x="76" y="116" width="248" height="208" rx="14" fill="#0a0a0c" stroke="#3a3a42" stroke-width="3" />
+						<rect id="screen" x="90" y="130" width="220" height="180" rx="10" fill="url(#scr)" />
+
+						<g font-family="Press Start 2P, monospace" text-anchor="middle">
+							<text x="200" y="188" font-size="20" fill="#FFEFEF">PRESS</text>
+							<text x="200" y="218" font-size="20" fill="#FFEFEF">START</text>
+							<text class="press" x="200" y="270" font-size="9" fill="#ECD000">CLICK SCREEN</text>
+						</g>
+
+						<path d="M90 140 q110 -22 220 0" stroke="#fff" stroke-opacity=".08" stroke-width="10" fill="none" />
+					</g>
+
+					<!-- control panel -->
+					<path d="M52 366 H348 L368 440 H32 Z" fill="#202026" stroke="#34343c" stroke-width="3" />
+					<circle cx="120" cy="404" r="8" fill="#0b0b0d" />
+					<rect x="117" y="382" width="6" height="22" fill="#8a8a94" />
+					<circle cx="120" cy="380" r="11" fill="#c8c8d0" />
+					<circle cx="230" cy="402" r="11" fill="#8a8a94" />
+					<circle cx="264" cy="396" r="11" fill="#8a8a94" />
+					<circle cx="298" cy="390" r="11" fill="#c8c8d0" />
+
+					<!-- coin door -->
+					<rect x="150" y="500" width="100" height="120" fill="#121216" stroke="#34343c" stroke-width="3" />
+					<rect x="190" y="530" width="20" height="34" fill="#000" />
+					<rect x="194" y="536" width="12" height="3" fill="#ECD000" class="press" />
+				</svg>
+			</div>
+
+			<div class="hint">CLICK THE SCREEN TO PLAY</div>
+		</main>
+
+		<!-- ===== SITE ===== -->
+		<div class="site" id="site" aria-hidden="true">
+			<header class="bar">
+				<div class="wrap">
+					<span class="logo">CODDEV</span>
+
+					<nav class="nav" aria-label="Sections">
+						<a href="#skills">Skills</a>
+						<a href="#work">Work</a>
+						<a href="#code">The Process</a>
+						<a href="#contact">Contact</a>
+					</nav>
+
+					<button class="exit" id="exit" type="button">EXIT</button>
+				</div>
+			</header>
+
+			<div class="ticker" aria-hidden="true">
+				<div>// SKRIPT // // JAVASCRIPT // // FULL-STACK DEVELOPMENT //</div>
+			</div>
+
+			<main class="wrap">
+				<div class="hero">
+					<div class="grid-floor" aria-hidden="true"></div>
+					<i class="blk b1"></i>
+					<i class="blk b2"></i>
+					<i class="blk b3"></i>
+
+					<div class="hero-copy">
+						<h1>I writeㅤㅤㅤㅤ<em>code</em>, test it &amp; bring it to <em>life</em>.</h1>
+                        <p class="lede">Mods, Plugins, Bots, Automation.</p>
+						<a class="btn" href="#contact">HIRE ME</a>
+						<a class="btn ghost" href="#work">SEE WORK</a>
+					</div>
+
+					<svg class="cube" viewBox="0 0 200 200" role="img" aria-label="Pixel cube">
+						<polygon points="100,20 180,60 100,100 20,60" fill="#FFEFEF" />
+						<polygon points="20,60 100,100 100,190 20,150" fill="#6a2229" />
+						<polygon points="180,60 100,100 100,190 180,150" fill="#ECD000" />
+						<g fill="#430107">
+							<rect x="92" y="52" width="16" height="16" />
+							<rect x="60" y="68" width="12" height="12" />
+							<rect x="128" y="68" width="12" height="12" />
+						</g>
+						<path d="M20 60 L100 100 L180 60 M100 100 V190" stroke="#430107" stroke-width="4" fill="none" />
+						<path d="M100 20 L180 60 V150 L100 190 L20 150 V60 Z" stroke="#FFEFEF" stroke-width="4" fill="none" />
+					</svg>
+				</div>
+
+				<section id="skills">
+					<h2>SELECT SKILL</h2>
+					<ul class="menu">
+						<li>
+							<div>
+								<b>SKRIPT</b>
+								<span>Custom features, efficiently, within Minecraft.</span>
+							</div>
+							<i>.SK</i>
+						</li>
+						<li>
+							<div>
+								<b>JAVASCRIPT</b>
+								<span>Plugins, mods and tools that form experiences.</span>
+							</div>
+							<i>.JS</i>
+						</li>
+						<li>
+							<div>
+								<b>FULL-STACK</b>
+								<span>Frontend design, backend efficiency. Databases, APIs, etc.</span>
+							</div>
+                            <i>.ENV</i>
+						</li>
+					</ul>
+				</section>
+
+				<section id="work" class="light">
+					<h2>SHOWCASE</h2>
+					<div class="works">
+                        <a class="work" href="#">
+							<div class="slot">MODS</div>
+							<p>Custom Mod</p>
+						</a>
+						<a class="work" href="#">
+							<div class="slot">PLUGINS</div>
+							<p>Custom Plugin</p>
+						</a>
+						<a class="work" href="#">
+							<div class="slot">AUTOMATION</div>
+							<p>Custom Automation</p>
+						</a>
+					</div>
+				</section>
+
+				<section id="code">
+					<h2>UNDER THE HOOD</h2>
+					<div class="split">
+						<pre class="code"><span class="c">// every project, same loop</span>
+<span class="k">while</span> (idea) {
+  consult();   <span class="c">// shape it</span>
+  design(); <span class="c">// tailor to you</span>
+  create();   <span class="c">// bring it to life</span>
+  test();   <span class="c">// ensure the highest quality</span>
+  deploy();   <span class="c">// unleash</span>
+}</pre>
+						<p class="lede" style="margin:0">No step skipped, every time. From understanding your needs, to drafting up the plan, giving it life, ensuring the highest quality, and unleashing it's true potential.</p>
+					</div>
+				</section>
+
+				<section class="cta" id="contact">
+					<div class="coin">INSERT COIN TO CONTINUE</div>
+					<h2>Have a project in mind?</h2>
+					<a class="btn" href="">START THE PROCESS.</a>
+				</section>
+			</main>
+
+			<footer>&copy; Made by 'tankkkk.'. Not affiliated with Mojang or Microsoft.</footer>
+		</div>
+
+		<div class="crt" id="crt" aria-hidden="true"></div>
+
+		<script src="js/main.js"></script>
+	</body>
+</html>
